@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.vite/
+.cache/
+.turbo/
+.aistudio/artifacts/
+*.tsbuildinfo
+.DS_Store
+*.log
+.env*
+!.env.example

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-azure: #154D99;
+  --color-azure-hover: #0F3A75;
+  --color-royal: #173B70;
+  --color-royal-deep: #102B54;
+  --color-burgundy: #8B2635;
+  --color-burgundy-dark: #6E1C28;
+  --color-gold: #C6A15B;
+  --color-gold-soft: #DFC48C;
+
+  --font-brand: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+    scroll-padding-top: 5.5rem;
+  }
+
+  html.dark {
+    background-color: #0b1120;
+    color: #f8fafc;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #154D99;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .ease-editorial {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
